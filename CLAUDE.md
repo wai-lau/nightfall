@@ -22,9 +22,11 @@ container (guest-gated: a Turnstile `guest_session` or the owner login).
   writes the live files (no ssh, scp or push-pull). A home checkout has no
   live mount. Steps, traps and the live check: the `build-game` skill
   (`.claude/skills/build-game/SKILL.md`).
-- **Every build runs with `NODE_ENV=production`, in the background.** Without
-  it the game loads to a silent black screen. exec-fn's
-  `nightfall-build-guard.py` denies a build that lacks either.
+- **Build with `NODE_ENV=production npm run build`, in the background.**
+  `npm run build` sets the variable itself; only a bare `webpack` call without
+  it gives the silent black screen. The prefix is typed anyway: exec-fn's
+  `nightfall-build-guard.py` reads the command text and denies a build that
+  lacks it, or one not run in the background.
 - **`static/js/` and `static/css/` are gitignored:** only source is tracked.
   Commit the source separately from building.
 - **Type-check before pushing a type-touching change:** `npm run typecheck`

@@ -42,10 +42,11 @@ build in a home checkout changes nothing live. Design: `ARCHITECTURE.md`,
 
 ## Traps
 
-- **`NODE_ENV=production` is required.** Without it the compiled asset paths
-  are wrong and the game loads to a silent black screen (assets 404). exec-fn's
-  `nightfall-build-guard.py` denies a build without it, or one not run in the
-  background.
+- **A bare `webpack` call needs `NODE_ENV=production`.** Without it the
+  compiled asset paths are wrong and the game loads to a silent black screen
+  (assets 404). `npm run build` sets the variable itself. Type the prefix
+  anyway: exec-fn's `nightfall-build-guard.py` reads the command text and
+  denies a build that lacks it, or one not run in the background.
 - **`static/media/` is in `.gitignore`, but 112 files in it ARE tracked**
   (committed before the ignore), so a rebuild that renames a hashed asset
   shows as a tracked change. `node_modules/`, save JSONs (`save*.json`,

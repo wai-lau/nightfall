@@ -16,7 +16,8 @@ cd /exec-fn/nightfall-incident/nightfall-src
 NODE_ENV=production npm run build   # webpack → ../static/ (live); ~45s
 ```
 
-`NODE_ENV=production` is required (else asset paths break → black screen).
+`npm run build` sets `NODE_ENV=production` itself. A bare `webpack` call without it builds
+the wrong asset paths, and the game loads to a black screen.
 `static/js/`, `static/css/` and `static/media/` are gitignored — building IS the deploy; commit the
 source separately. No container restart needed.
 
