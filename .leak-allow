@@ -1,0 +1,9 @@
+# Deliberate exceptions for ~/bin/public-leak-check (the pre-push hook). One
+# regex per line, matched against the flagged value or against the whole
+# "<path>: <kind>: <value>" line. Each needs a reason above it.
+
+# public game credits (owner decision, 2026-12-08): the first name on the
+# game's credits screen, in its source file
+^nightfall-src/components/GameCredits\.tsx: named person:
+# the same credits name inside the built bundles that old commits tracked
+^static/js/[^:]*: named person:
