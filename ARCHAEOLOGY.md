@@ -13,13 +13,13 @@ Game-internal history that no longer belongs in ARCHITECTURE.md.
   (floor tiles repainted on toggle, faces/slabs, wireframe vs solid column geometry,
   culling unrevealed tiles); it settled as full-column wireframe + top face only. The
   tutorial highlight went through the same churn: a big drop shadow was added, then
-  reverted (`6135e4a`, 2026-05-30), and the Satellite line's teal was recoloured then
-  restored (`5105e48`). On 2026-06-05 a "nightfall toggle reads 12AM in day mode" fix
-  was reverted the same day (`f6de8da`).
+  reverted (`80f2596`, 2026-05-30), and the Satellite line's teal was recoloured then
+  restored (`5924904`). On 2026-06-05 a "nightfall toggle reads 12AM in day mode" fix
+  was reverted the same day (`aa3fc14`).
 - **2026-05-27** — Kuang-12 was split into an enemy and a player program; saves that owned
-  the old id are remapped Kuang12 -> Kuang13 on load (`1cec112`). On 2026-06-22 the two
-  were merged onto the single `emet` sprite and sector colour (`38b6f13`, `16d69ec`).
-- **2026-06-11** — `tsc --noEmit` had 22 standing type errors (`d73148b`) because the build
+  the old id are remapped Kuang12 -> Kuang13 on load (`eb11bab`). On 2026-06-22 the two
+  were merged onto the single `emet` sprite and sector colour (`afeb39b`, `bac260d`).
+- **2026-06-11** — `tsc --noEmit` had 22 standing type errors (`6e0c2aa`) because the build
   is `transpileOnly`; the type-check was never put in the pre-commit hook (~50s), so it
   is a manual `npm run typecheck`. Same day: a hooks-rules violation in `AnimatedEdge`.
 - Old remote-dev workflow (scp to the droplet) is obsolete; building on the
