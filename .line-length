@@ -1,0 +1,3 @@
+# line-length-check overrides (see ~/bin/line-length-check). Generated or built files:
+skip=nightfall-src/campaign/netmap.baked.ts
+skip=static/*

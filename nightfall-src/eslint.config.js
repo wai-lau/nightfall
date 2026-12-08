@@ -34,6 +34,10 @@ module.exports = [
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
       "complexity": ["warn", 15],
       "max-lines": ["warn", { max: 400, skipBlankLines: true, skipComments: true }],
+      // 100 characters (owner rule, 2026-12-08). A warning here: the blocking check is
+      // line-length-check in scripts/pre-commit, on staged ADDED lines only, so a file
+      // with old long lines is not forced into a reformat the first time it is touched.
+      "max-len": ["warn", { code: 100, ignoreUrls: true }],
     },
     settings: {
       react: { version: "17" },

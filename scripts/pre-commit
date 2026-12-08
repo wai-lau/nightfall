@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Pre-commit lint gate. Source of truth is this file; .git/hooks/pre-commit is
 # a symlink to it — run: bash scripts/install-hooks.sh
-# Lints staged files only: ESLint on .ts/.tsx, stylelint on .css (nightfall-src).
-# Blocks on errors; warnings print but pass.
+# Lints staged files only: ESLint on .ts/.tsx, stylelint on .css (nightfall-src),
+# then line-length-check on the staged ADDED lines. Blocks on errors; warnings
+# print but pass.
 set -e
 
 cd "$(git rev-parse --show-toplevel)"
@@ -33,6 +34,24 @@ if [ "${#CSS_FILES[@]}" -gt 0 ]; then
     echo "stylelint errors found — commit blocked. Fix before committing."
     exit 1
   fi
+fi
+
+# Line length (owner rule, 2026-12-08: 100 characters, markdown table rows 160).
+# Staged ADDED lines only, so old long lines pass until they are touched. The
+# checker lives in the owner's dotfiles (~/bin); a host without it warns loudly
+# and carries on. Skips for generated files: .line-length at the repo root.
+LLC="$(command -v line-length-check || true)"
+if [ -z "$LLC" ] && [ -x "$HOME/bin/line-length-check" ]; then
+  LLC="$HOME/bin/line-length-check"
+fi
+if [ -n "$LLC" ]; then
+  if ! "$LLC"; then
+    echo ""
+    echo "Line-length check failed — commit blocked. Wrap the lines listed above."
+    exit 1
+  fi
+else
+  echo "WARNING: line-length-check not found (PATH or ~/bin): line lengths NOT checked." >&2
 fi
 
 exit 0

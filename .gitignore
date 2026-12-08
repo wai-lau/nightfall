@@ -2,7 +2,10 @@ nightfall_save*.json
 save*.json
 gamesave_*.json
 *.bak
-.claude/
+# .claude/: session state stays local; the path-scoped rules and skills are tracked
+.claude/*
+!.claude/rules/
+!.claude/skills/
 nightfall-src/.claude/
 nightfall-src/node_modules/
 node_modules/

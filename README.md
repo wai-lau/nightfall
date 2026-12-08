@@ -23,7 +23,12 @@ source separately. No container restart needed.
 ### Verify
 
 ```bash
-curl -sf https://wai-lau.net/nightfall | head -c 200
+# 302 to /guest?next=/nightfall = healthy (the page is guest-gated)
+curl -s -o /dev/null -H 'Accept: text/html' \
+  -w '%{http_code} %{redirect_url}\n' https://wai-lau.net/nightfall
+# the time of the build that is live
+curl -sfI https://wai-lau.net/nightfall-game/static/js/bundle.js \
+  | grep -i last-modified
 ```
 
 ---
